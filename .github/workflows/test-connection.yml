@@ -1,0 +1,81 @@
+# Manual connection check: verifies the YouTube OAuth credentials stored
+# in GitHub Secrets and (best-effort) that the Telegram bot can send a
+# message. Run it after adding / rotating secrets. A missing Telegram
+# setup never fails this job — only the YouTube check is gating.
+name: Test Connection
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-connection:
+    name: Verify YouTube and Telegram connections
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check YouTube connection
+        run: python scripts/connect_channel.py --check
+
+      - name: Send Telegram test message (best-effort, never fails the job)
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if not token or not chat_id:
+              print("Telegram test skipped: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set.")
+              sys.exit(0)
+          url = f"https://api.telegram.org/bot{token}/sendMessage"
+          payload = {
+              "chat_id": chat_id,
+              "text": "Autopilot YouTuber: Telegram connection test OK.",
+          }
+          try:
+              import requests
+
+              response = requests.post(url, json=payload, timeout=20)
+              response.raise_for_status()
+              print("Telegram test message sent.")
+          except Exception as exc:
+              print(f"requests path failed ({exc}); trying urllib ...")
+              try:
+                  import urllib.request
+
+                  request = urllib.request.Request(
+                      url,
+                      data=json.dumps(payload).encode("utf-8"),
+                      headers={"Content-Type": "application/json"},
+                      method="POST",
+                  )
+                  with urllib.request.urlopen(request, timeout=20):
+                      print("Telegram test message sent.")
+              except Exception as exc2:
+                  print(f"Telegram test failed (best-effort, job still passes): {exc2}")
+          sys.exit(0)
+          PY

@@ -1,0 +1,77 @@
+# Nightly analytics: best-effort analytics + monetization progress +
+# Telegram nightly report, without producing a video. Never fails the
+# job just because YouTube / Telegram credentials are missing.
+name: Analytics Nightly
+
+on:
+  schedule:
+    # 02:00 UTC = 21:00 EST in winter / 22:00 EDT in summer, previous day.
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analytics-nightly
+  cancel-in-progress: false
+
+jobs:
+  analytics:
+    name: Nightly analytics and report
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run nightly analytics (best-effort, no video)
+        run: python scripts/test_pipeline.py --analytics-only
+
+      - name: Commit back state and learnings
+        if: always()
+        run: |
+          git config user.name "Autopilot YouTuber"
+          git config user.email "autopilot-youtuber@users.noreply.github.com"
+          for path in data/state.json data/learnings.json; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "chore: update state and learnings after nightly analytics [skip ci]"
+            git push
+          fi
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analytics-logs-${{ github.run_number }}
+          path: |
+            output/reports/
+            *.log
+          if-no-files-found: warn
+          retention-days: 14

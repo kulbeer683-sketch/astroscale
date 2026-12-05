@@ -1,0 +1,108 @@
+# Shorts factory: three short vertical videos a day at USA best times.
+name: Shorts
+
+on:
+  schedule:
+    # 18:00 UTC = 13:00 EST in winter / 14:00 EDT in summer. This slot
+    # runs AFTER the 17:00 UTC daily long video on purpose: the Shorts
+    # run cuts its Short from the episode the daily run just saved in
+    # data/latest_episode.json. It must never run before the daily video.
+    - cron: '0 18 * * *'
+    # 21:00 UTC = 16:00 EST in winter / 17:00 EDT in summer.
+    - cron: '0 21 * * *'
+    # 00:00 UTC = 19:00 EST in winter (20:00 EDT in summer) on the
+    # PREVIOUS day — midnight UTC is still evening in New York.
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts
+  cancel-in-progress: false
+
+jobs:
+  shorts:
+    name: Build and upload Shorts
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # Shorts mode is selected with the SHORTS_ONLY=1 environment
+      # variable (main.py also accepts --shorts-only). The orchestrator
+      # reads it and runs in shorts-only mode: it loads
+      # data/latest_episode.json — the script/scenes saved by the daily
+      # long-video run — cuts ONE Short for the current slot (18:00 UTC
+      # hook, 21:00 UTC fact, 00:00 UTC CTA) and uploads it. It never
+      # builds a new long video and never consumes a new topic. If no
+      # episode exists yet, the run skips cleanly instead of failing.
+      SHORTS_ONLY: '1'
+      NICHE: space
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Shorts pipeline
+        run: python main.py --niche "${NICHE}" --shorts-only
+
+      - name: Commit back state, learnings and reports
+        if: always()
+        run: |
+          git config user.name "Autopilot YouTuber"
+          git config user.email "autopilot-youtuber@users.noreply.github.com"
+          for path in data/state.json data/learnings.json data/latest_episode.json; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
+          # output/reports/*.json is git-ignored by default; force-add so
+          # run reports are still committed back to the repo.
+          if [ -d output/reports ]; then git add -f output/reports; fi
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "chore: update state and learnings after Shorts run [skip ci]"
+            git push
+          fi
+
+      - name: Upload finished Shorts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-${{ github.run_number }}
+          path: output/videos/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-logs-${{ github.run_number }}
+          path: |
+            output/reports/
+            *.log
+          if-no-files-found: warn
+          retention-days: 14

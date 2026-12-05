@@ -1,0 +1,332 @@
+[
+  {
+    "title": "What If Earth Had Two Moons?",
+    "angle": "Two moons would make tides far stronger and nights much brighter.",
+    "facts": [
+      "The Moon raises tides on Earth through its gravity.",
+      "The Moon is about 384,400 km from Earth on average.",
+      "The Moon is slowly moving away from Earth by about 3.8 cm per year.",
+      "A second moon would change tides, eclipses and the night sky."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "Why Is Space Completely Silent?",
+    "angle": "No air in space means sound has nothing to travel through.",
+    "facts": [
+      "Sound needs a medium such as air or water to travel.",
+      "Space is a near-vacuum, so sound cannot travel through it.",
+      "Astronauts talk to each other using radios.",
+      "Explosions in space would be silent to a nearby observer."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "The $1 vs $1 Billion Planet: Earth vs a Diamond Planet",
+    "angle": "One planet is made of rock and water, the other may be rich in carbon.",
+    "facts": [
+      "55 Cancri e is an exoplanet about 41 light-years from Earth.",
+      "Scientists have suggested 55 Cancri e could contain a large amount of carbon.",
+      "Earth is the only known planet with liquid water on its surface.",
+      "Diamonds form from carbon under very high pressure."
+    ],
+    "series": "$1 vs $1B Planet"
+  },
+  {
+    "title": "Survived 50 Hours on the Moon",
+    "angle": "No air, huge temperature swings, and dust that sticks to everything.",
+    "facts": [
+      "The Moon has almost no atmosphere.",
+      "Temperatures on the Moon can range from about -130 C at night to about 120 C in daylight.",
+      "Moon dust is sharp and abrasive because there is no wind or water to smooth it.",
+      "Apollo astronauts spent only a few days on the Moon in total per mission."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "Earth vs Mars: Which Planet Wins?",
+    "angle": "Mars is cold, dry and dusty, but it is the most Earth-like planet nearby.",
+    "facts": [
+      "Mars is about half the diameter of Earth.",
+      "Mars has the tallest volcano in the solar system, Olympus Mons.",
+      "Liquid water cannot stay stable on most of the Martian surface today.",
+      "A day on Mars is about 24 hours and 37 minutes long."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "Why Do Astronauts Float in Space?",
+    "angle": "They are falling around Earth, not floating in zero gravity.",
+    "facts": [
+      "The International Space Station orbits about 400 km above Earth.",
+      "Astronauts and the station fall toward Earth together, which feels like weightlessness.",
+      "Gravity at the station is still about 90 percent as strong as on Earth's surface.",
+      "The station travels at about 28,000 km per hour."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "The Largest Black Hole Ever Found",
+    "angle": "Some black holes weigh billions of times more than the Sun.",
+    "facts": [
+      "A black hole is a region where gravity is so strong that light cannot escape.",
+      "The black hole at the centre of the Milky Way is called Sagittarius A*.",
+      "Sagittarius A* has a mass of about 4.3 million Suns.",
+      "TON 618 is one of the most massive known black holes, at about 66 billion solar masses."
+    ],
+    "series": "$1 vs $1B Planet"
+  },
+  {
+    "title": "What Happens If You Fall Into a Black Hole?",
+    "angle": "You would be stretched by gravity before you ever reached the centre.",
+    "facts": [
+      "Gravity grows stronger the closer you get to a black hole.",
+      "The point of no return around a black hole is called the event horizon.",
+      "Tidal forces near a small black hole would stretch an object lengthwise.",
+      "Time passes more slowly near a very strong gravitational field."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "Survived 50 Hours on Jupiter",
+    "angle": "There is no solid ground to land on, only crushing pressure and storms.",
+    "facts": [
+      "Jupiter is the largest planet in the solar system.",
+      "Jupiter is mostly hydrogen and helium, like a small failed star.",
+      "The Great Red Spot is a storm on Jupiter larger than Earth.",
+      "Jupiter's winds can reach hundreds of kilometres per hour."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "Earth vs Venus: The Twin That Went Wrong",
+    "angle": "Venus is almost Earth's size, but its surface could melt lead.",
+    "facts": [
+      "Venus is the hottest planet in the solar system.",
+      "Its surface temperature is about 465 C.",
+      "Venus is covered in thick clouds of sulfuric acid.",
+      "A day on Venus is longer than its year."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "How Big Is the Universe, Really?",
+    "angle": "The part we can see is already 93 billion light-years across.",
+    "facts": [
+      "The observable universe is about 93 billion light-years across.",
+      "Light from the most distant galaxies has travelled for over 13 billion years.",
+      "The universe is expanding, so distant galaxies move away from us.",
+      "There are an estimated two trillion galaxies in the observable universe."
+    ],
+    "series": "$1 vs $1B Planet"
+  },
+  {
+    "title": "Why Is the Sun Not a Ball of Fire?",
+    "angle": "It shines by nuclear fusion, not by burning like wood.",
+    "facts": [
+      "The Sun fuses hydrogen into helium in its core.",
+      "The Sun's core is about 15 million degrees Celsius.",
+      "Light from the Sun takes about 8 minutes and 20 seconds to reach Earth.",
+      "The Sun holds about 99.86 percent of all mass in the solar system."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "The $1 vs $1 Billion Telescope",
+    "angle": "From a backyard telescope to the James Webb Space Telescope.",
+    "facts": [
+      "The James Webb Space Telescope launched in December 2021.",
+      "Webb observes mainly in infrared light.",
+      "Webb sits about 1.5 million km from Earth at the L2 point.",
+      "Its primary mirror is 6.5 metres across."
+    ],
+    "series": "$1 vs $1B Planet"
+  },
+  {
+    "title": "What If the Sun Disappeared for 50 Hours?",
+    "angle": "Earth would freeze, but we would not notice the darkness for 8 minutes.",
+    "facts": [
+      "Sunlight takes about 8 minutes to reach Earth.",
+      "Without the Sun, Earth would cool steadily.",
+      "Plants would stop photosynthesis in darkness.",
+      "Earth would keep orbiting the Sun's old position until gravity's change reached us."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "Earth vs Neptune: The Windiest Planet",
+    "angle": "Neptune's winds are the fastest in the solar system.",
+    "facts": [
+      "Neptune is the farthest planet from the Sun.",
+      "Its winds can reach about 2,100 km per hour.",
+      "Neptune was found by mathematics before it was seen in a telescope.",
+      "Neptune takes about 165 Earth years to orbit the Sun once."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "Could Humans Live on Europa?",
+    "angle": "Under its ice there may be more water than in all Earth's oceans.",
+    "facts": [
+      "Europa is a moon of Jupiter.",
+      "Europa has a smooth icy surface with few craters.",
+      "Scientists think a salty ocean lies under Europa's ice.",
+      "Europa's ocean may hold twice as much water as all of Earth's oceans combined."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "Why Does the Moon Change Shape?",
+    "angle": "It does not change shape — we see different lit parts of it.",
+    "facts": [
+      "The Moon is lit by the Sun.",
+      "The Moon's phases repeat every 29.5 days.",
+      "A full moon happens when Earth is between the Sun and the Moon.",
+      "The same side of the Moon always faces Earth."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "The $1 vs $1 Billion Rocket",
+    "angle": "A model rocket vs the most powerful rocket ever flown.",
+    "facts": [
+      "The Saturn V rocket took astronauts to the Moon.",
+      "Saturn V was about 111 metres tall.",
+      "SpaceX's Starship is designed to be fully reusable.",
+      "Rockets work by pushing exhaust gases out and moving in the opposite direction."
+    ],
+    "series": "$1 vs $1B Planet"
+  },
+  {
+    "title": "Survived 50 Hours Inside a Spacesuit",
+    "angle": "A spacesuit is a tiny spaceship you wear.",
+    "facts": [
+      "A spacesuit supplies oxygen, water and temperature control.",
+      "Spacesuits protect astronauts from micrometeoroids.",
+      "The white colour reflects sunlight and helps keep astronauts cool.",
+      "An astronaut's spacesuit can cost many millions of dollars."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "Earth vs Saturn: The Ringed Giant",
+    "angle": "Saturn's rings are made of ice and rock, some as small as dust.",
+    "facts": [
+      "Saturn's rings are made mostly of water ice.",
+      "Saturn is the least dense planet in the solar system.",
+      "Saturn would float in water if there were a large enough ocean.",
+      "Saturn has more than 140 known moons."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "What Is a Light-Year, Really?",
+    "angle": "It is a distance, not a time — and it is huge.",
+    "facts": [
+      "One light-year is about 9.46 trillion kilometres.",
+      "Light travels at about 300,000 km per second in a vacuum.",
+      "The nearest star, Proxima Centauri, is about 4.24 light-years away.",
+      "Astronomers use light-years to describe distances between stars."
+    ],
+    "series": "$1 vs $1B Planet"
+  },
+  {
+    "title": "Why Do Stars Twinkle?",
+    "angle": "The twinkling happens in Earth's air, not in the stars.",
+    "facts": [
+      "Stars twinkle because their light passes through moving air.",
+      "Planets usually twinkle less because they appear as small discs, not points.",
+      "From space, stars do not twinkle.",
+      "Hot and cold air bend light by slightly different amounts."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "Survived 50 Hours on Mars",
+    "angle": "Thin air, freezing nights, and dust storms that cover the planet.",
+    "facts": [
+      "Mars has a very thin atmosphere, mostly carbon dioxide.",
+      "Temperatures on Mars can fall below -100 C at night.",
+      "Dust storms on Mars can cover the whole planet.",
+      "Mars has water ice at its poles."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "The $1 vs $1 Billion Mars Rover",
+    "angle": "From a toy rover to Perseverance, a nuclear-powered robot lab.",
+    "facts": [
+      "NASA's Perseverance rover landed on Mars in February 2021.",
+      "Perseverance is about the size of a small car.",
+      "It is powered by a radioisotope generator.",
+      "Perseverance is collecting rock samples for a future return mission."
+    ],
+    "series": "$1 vs $1B Planet"
+  },
+  {
+    "title": "Earth vs the Sun: How Small Are We?",
+    "angle": "More than a million Earths could fit inside the Sun.",
+    "facts": [
+      "The Sun is about 109 times wider than Earth.",
+      "About 1.3 million Earths could fit inside the Sun.",
+      "The Sun is an average-sized star, a G-type main-sequence star.",
+      "The Sun is about 4.6 billion years old."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "What If Earth Stopped Spinning?",
+    "angle": "The oceans would rush to the poles and the days would last a year.",
+    "facts": [
+      "Earth spins once every 24 hours.",
+      "Earth's spin creates the day-night cycle.",
+      "The equator moves at about 1,670 km per hour because of Earth's spin.",
+      "If Earth stopped, the atmosphere would keep moving at first."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "The Mystery of Dark Matter",
+    "angle": "Most of the universe's matter is invisible — we only see its gravity.",
+    "facts": [
+      "Dark matter does not give off light we can see.",
+      "Galaxies spin faster than their visible matter can explain.",
+      "Dark matter is thought to make up about 27 percent of the universe.",
+      "Scientists detect dark matter through its gravitational effects."
+    ],
+    "series": "$1 vs $1B Planet"
+  },
+  {
+    "title": "Why Is Pluto Not a Planet Anymore?",
+    "angle": "In 2006 astronomers gave planets a stricter definition.",
+    "facts": [
+      "Pluto was reclassified as a dwarf planet in 2006.",
+      "Pluto is smaller than Earth's Moon.",
+      "Pluto takes 248 Earth years to orbit the Sun.",
+      "Pluto's largest moon is Charon."
+    ],
+    "series": "Earth vs..."
+  },
+  {
+    "title": "Survived 50 Hours in a Black Hole's Orbit",
+    "angle": "Time itself would slow down near the edge.",
+    "facts": [
+      "Time passes more slowly in strong gravity.",
+      "The movie Interstellar used this real physics idea.",
+      "An object orbiting a black hole can still escape if it is far enough away.",
+      "Light from an object near a black hole is stretched to redder colours."
+    ],
+    "series": "Survived 50 Hours on..."
+  },
+  {
+    "title": "The $1 vs $1 Billion Space Station",
+    "angle": "From a tent in orbit to the International Space Station.",
+    "facts": [
+      "The International Space Station is about the size of a football field.",
+      "It has been continuously occupied since November 2000.",
+      "Astronauts on the station see 16 sunrises and sunsets every day.",
+      "The station cost over 100 billion dollars to build and operate."
+    ],
+    "series": "$1 vs $1B Planet"
+  }
+]

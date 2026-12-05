@@ -1,0 +1,19 @@
+# Autopilot YouTuber — Python 3.11 compatible, free-first stack.
+# Paid tools are optional upgrades only; the default pipeline runs on free tiers.
+openai==1.55.3
+google-generativeai==0.8.4
+groq==0.13.1
+elevenlabs==1.31.0
+google-api-python-client==2.154.0
+google-auth-oauthlib==1.2.1
+google-auth-httplib2==0.2.0
+moviepy==1.0.3
+Pillow==11.0.0
+requests==2.32.3
+python-dotenv==1.0.1
+gTTS==2.5.4
+edge-tts==6.1.12
+pydantic==2.10.4
+PyYAML==6.0.2
+numpy==1.26.4
+pytrends==4.9.2

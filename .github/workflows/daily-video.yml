@@ -1,0 +1,116 @@
+# Daily long-form video: research, script, voiceover, edit, thumbnail,
+# SEO, QA, upload to YouTube, then commit state/learnings back.
+name: Daily Video
+
+on:
+  schedule:
+    # 17:00 UTC = 12:00 EST in winter (New York is UTC-5) and 13:00 EDT
+    # in summer (New York is UTC-4). GitHub cron is always UTC, so no
+    # single cron is 12:00 ET year-round; 17:00 UTC is noon in winter.
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+    inputs:
+      niche:
+        description: 'Niche to produce a video for'
+        required: false
+        default: 'space'
+        type: choice
+        options:
+          - space
+          - finance
+      dry_run:
+        description: 'Dry run (build everything, do not upload to YouTube)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  daily-video:
+    name: Build and upload daily video
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      NICHE: ${{ inputs.niche || 'space' }}
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run daily video pipeline
+        run: |
+          if [ "${DRY_RUN}" = "true" ]; then
+            python main.py --niche "${NICHE}" --dry-run
+          else
+            python main.py --niche "${NICHE}"
+          fi
+
+      - name: Commit back state, learnings and reports
+        if: always()
+        run: |
+          git config user.name "Autopilot YouTuber"
+          git config user.email "autopilot-youtuber@users.noreply.github.com"
+          # latest_episode.json is written by this run so the later Shorts
+          # runs (shorts.yml) can cut their Short from today's episode.
+          for path in data/state.json data/learnings.json data/latest_episode.json; do
+            if [ -e "$path" ]; then git add "$path"; fi
+          done
+          # output/reports/*.json is git-ignored by default; force-add so
+          # run reports are still committed back to the repo.
+          if [ -d output/reports ]; then git add -f output/reports; fi
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "chore: update state and learnings after daily video run [skip ci]"
+            git push
+          fi
+
+      - name: Upload finished video
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-video-${{ github.run_number }}
+          path: output/videos/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-video-logs-${{ github.run_number }}
+          path: |
+            output/reports/
+            *.log
+          if-no-files-found: warn
+          retention-days: 14

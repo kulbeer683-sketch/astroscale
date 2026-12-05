@@ -1,0 +1,17 @@
+# Secrets and credentials — never commit these.
+.env
+credentials.json
+token.json
+client_secret.json
+
+# Generated media (regenerated every run).
+output/videos/
+output/audio/
+output/thumbnails/
+*.mp4
+*.mp3
+
+# Python / tooling.
+__pycache__/
+.venv/
+.pytest_cache/
