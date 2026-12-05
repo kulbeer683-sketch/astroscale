@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-05",
+  "niche": "space",
+  "topic": "Prime Video New Space Opera",
+  "success": false,
+  "error": "QA reported failure — upload blocked",
+  "qa_passed": false,
+  "qa_report": {
+    "passed": false,
+    "stages": {
+      "script": {
+        "passed": true,
+        "checks": {
+          "word_count": 1220,
+          "target_word_range": [
+            1200,
+            1500
+          ],
+          "hook_present": true,
+          "payoff_present": true,
+          "unverified_claims": 0
+        },
+        "errors": []
+      },
+      "audio": {
+        "passed": true,
+        "checks": {
+          "path": "/home/runner/work/astroscale/astroscale/output/audio/2026-12-05-prime-video-new-space-opera.mp3",
+          "size_bytes": 8795367,
+          "duration_sec": 549.649977,
+          "target_sec": 540
+        },
+        "errors": [],
+        "warnings": []
+      },
+      "video": {
+        "passed": false,
+        "checks": {
+          "path": null
+        },
+        "errors": [
+          "Video file path missing from ctx."
+        ],
+        "warnings": []
+      }
+    },
+    "errors": [
+      "Video file path missing from ctx."
+    ]
+  },
+  "director_approved": false,
+  "director_verdict": "NOT APPROVED - fix the issues above, then re-run the director.",
+  "uploaded": false,
+  "upload_skipped": false,
+  "upload_skipped_reason": null,
+  "video_id": null,
+  "video_url": null,
+  "title": "I Survived 50 Hours in Space: Secret Truth",
+  "steps": {
+    "trend_hunter": "ok",
+    "competitor_watcher": "ok",
+    "researcher": "ok",
+    "packaging": "ok",
+    "director": "ok",
+    "scriptwriter": "ok",
+    "voiceover": "ok",
+    "video_editor": "ok",
+    "shorts_editor": "ok",
+    "thumbnail": "ok",
+    "seo": "ok",
+    "qa": "ok"
+  },
+  "timings_seconds": {
+    "trend_hunter": 15.56,
+    "competitor_watcher": 8.01,
+    "researcher": 16.11,
+    "packaging": 0.0,
+    "director": 0.0,
+    "scriptwriter": 1.09,
+    "voiceover": 62.49,
+    "video_editor": 1.09,
+    "shorts_editor": 0.13,
+    "thumbnail": 0.04,
+    "seo": 0.2,
+    "qa": 0.04
+  },
+  "total_seconds": 104.77,
+  "stubbed_agents": [],
+  "summary": "Built (not uploaded) 'Prime Video New Space Opera' in space — FAILED: QA reported failure — upload blocked"
+}
