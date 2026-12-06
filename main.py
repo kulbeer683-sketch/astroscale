@@ -15,6 +15,9 @@ hardcoded anywhere — connect your own channel once with
 """
 
 from __future__ import annotations
+import PIL.Image as _pil_img
+if not hasattr(_pil_img, "ANTIALIAS"):
+    _pil_img.ANTIALIAS = _pil_img.LANCZOS
 
 import argparse
 import json

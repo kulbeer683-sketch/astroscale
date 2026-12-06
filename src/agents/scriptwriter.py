@@ -158,7 +158,7 @@ class ScriptwriterAgent:
         if self.gemini_api_key and genai is not None:
             try:
                 genai.configure(api_key=self.gemini_api_key)
-                model = genai.GenerativeModel("gemini-1.5-flash")
+                model = genai.GenerativeModel("gemini-2.5-flash")
                 resp = model.generate_content(prompt)
                 text = _clean_text(getattr(resp, "text", "") or "")
                 if _word_count(text) >= 800:
