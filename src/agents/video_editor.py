@@ -433,7 +433,7 @@ class VideoEditorAgent:
             clips.append(clip)
         if not clips:
             raise RuntimeError("No scenes to render.")
-        final = concatenate_videoclips(clips, method="compose")
+        final = concatenate_videoclips(clips, method="chain")
         audio = None
         if audio_path and os.path.exists(audio_path) and AudioFileClip is not None:
             try:
@@ -443,7 +443,7 @@ class VideoEditorAgent:
                 self.logger.warning("Could not attach audio %s: %s", audio_path, exc)
         final.write_videofile(
             str(out_path), fps=FPS, codec="libx264", audio_codec="aac",
-            preset="medium", logger=None, threads=2,
+            preset="ultrafast", logger=None, threads=4,
         )
         duration = float(final.duration)
         final.close()

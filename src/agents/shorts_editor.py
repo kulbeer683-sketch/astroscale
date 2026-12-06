@@ -225,7 +225,7 @@ class ShortsEditorAgent:
         end_layers = [loop_bg] + ([end_caption] if end_caption is not None else [])
         clips.append(CompositeVideoClip(end_layers, size=(WIDTH, HEIGHT)).set_duration(1.0))
         total += 1.0
-        final = concatenate_videoclips(clips, method="compose")
+        final = concatenate_videoclips(clips, method="chain")
         if audio_path and os.path.exists(audio_path) and AudioFileClip is not None:
             try:
                 audio = AudioFileClip(audio_path)
@@ -236,7 +236,7 @@ class ShortsEditorAgent:
                 self.logger.warning("Could not attach audio to Short: %s", exc)
         final.write_videofile(
             str(out_path), fps=FPS, codec="libx264", audio_codec="aac",
-            preset="medium", logger=None, threads=2,
+            preset="ultrafast", logger=None, threads=4,
         )
         duration = float(final.duration)
         final.close()
