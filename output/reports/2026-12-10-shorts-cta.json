@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "niche": "space",
+  "topic": null,
+  "success": true,
+  "error": null,
+  "qa_passed": false,
+  "qa_report": null,
+  "director_approved": null,
+  "director_verdict": null,
+  "uploaded": false,
+  "upload_skipped": false,
+  "upload_skipped_reason": null,
+  "video_id": null,
+  "video_url": null,
+  "title": null,
+  "steps": {
+    "shorts": "skipped (no episode yet)"
+  },
+  "timings_seconds": {},
+  "total_seconds": 0.0,
+  "stubbed_agents": [],
+  "summary": "Shorts skipped: no long-video episode yet (data/latest_episode.json has no scenes). The daily long-video run writes it; the first Shorts slot runs after it.",
+  "shorts_only": true,
+  "shorts_slot": "cta",
+  "shorts": [],
+  "shorts_upload": null
+}
